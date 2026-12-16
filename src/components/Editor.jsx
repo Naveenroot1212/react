@@ -1,5 +1,6 @@
 import ListErrors from './ListErrors';
 import React from 'react';
+import withRouter from '../withRouter';
 import agent from '../agent';
 import { connect } from 'react-redux';
 import {
@@ -175,4 +176,4 @@ class Editor extends React.Component {
   }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(Editor);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Editor));

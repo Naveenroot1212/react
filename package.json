@@ -3,29 +3,26 @@
   "version": "0.1.0",
   "private": true,
   "devDependencies": {
-    "cross-env": "^5.1.4",
-    "react-scripts": "1.1.1"
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
   },
   "dependencies": {
-    "history": "^4.6.3",
-    "marked": "^0.3.6",
+    "@redux-devtools/extension": "^4.0.1",
+    "dompurify": "^3.4.11",
+    "marked": "^18.4.2",
     "prop-types": "^15.5.10",
-    "react": "^16.3.0",
-    "react-dom": "^16.3.0",
-    "react-redux": "^5.0.7",
-    "react-router": "^4.1.2",
-    "react-router-dom": "^4.1.2",
-    "react-router-redux": "^5.0.0-alpha.6",
-    "redux": "^3.6.0",
-    "redux-devtools-extension": "^2.13.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-redux": "^9.3.1",
+    "react-router-dom": "^7.18.7",
+    "redux": "^5.0.1",
     "redux-logger": "^3.0.1",
     "superagent": "^3.8.2",
     "superagent-promise": "^1.1.0"
   },
   "scripts": {
-    "start": "cross-env PORT=4100 react-scripts start",
-    "build": "react-scripts build",
-    "test": "cross-env PORT=4100 react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+    "start": "vite --host 0.0.0.0 --port 4100",
+    "build": "vite build",
+    "test": "node -e \"const fs = require('fs'); const path = require('path'); const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(path.join(dir, entry.name)) : [path.join(dir, entry.name)]); const tests = walk('src').filter(file => /(?:\\.test|\\.spec)\\.[^.]+$/.test(file)); if (tests.length) { console.error('Test files exist but no test runner is configured: ' + tests.join(', ')); process.exit(1); } console.log('No tests found; nothing to run.');\""
   }
 }

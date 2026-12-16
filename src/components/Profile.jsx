@@ -1,5 +1,6 @@
 import ArticleList from './ArticleList';
 import React from 'react';
+import withRouter from '../withRouter';
 import { Link } from 'react-router-dom';
 import agent from '../agent';
 import { connect } from 'react-redux';
@@ -166,5 +167,5 @@ class Profile extends React.Component {
   }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(Profile);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(Profile));
 export { Profile, mapStateToProps };
