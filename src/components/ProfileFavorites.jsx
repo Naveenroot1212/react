@@ -1,5 +1,6 @@
 import { Profile, mapStateToProps } from './Profile';
 import React from 'react';
+import withRouter from '../withRouter';
 import { Link } from 'react-router-dom';
 import agent from '../agent';
 import { connect } from 'react-redux';
@@ -50,4 +51,4 @@ class ProfileFavorites extends Profile {
   }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(ProfileFavorites);
+export default withRouter(connect(mapStateToProps, mapDispatchToProps)(ProfileFavorites));
